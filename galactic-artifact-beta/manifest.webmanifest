@@ -2,6 +2,7 @@
   "name": "Galactic Artifact β",
   "short_name": "Galactic Artifact",
   "description": "Search 40 million stars for a priceless alien artifact.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
