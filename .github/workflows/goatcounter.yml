@@ -1,0 +1,24 @@
+# Keeps the GoatCounter snippet on every page: after each push, adds it to any .html page that lacks it
+# (new pages, or games redeployed from their own repos) and commits the result. See tools/goatcounter.py.
+name: GoatCounter
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'tools/goatcounter.py', '.github/workflows/goatcounter.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: goatcounter
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/goatcounter.py
+      - name: Commit if anything changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: add GoatCounter to new pages"
+          git pull --rebase && git push
