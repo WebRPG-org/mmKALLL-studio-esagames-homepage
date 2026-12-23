@@ -97,7 +97,7 @@
 
 	body {
 		background-color: #f4f4f4;
-		color: #444;
+		color: #222;   /* darker than the template's #444, so the thin font reads well */
 	}
 
 	body, input, select, textarea {
@@ -304,7 +304,7 @@
 		}
 
 	strong, b {
-		color: #444444;
+		color: #222222;
 	}
 
 	h1, h2, h3, h4, h5, h6 {
